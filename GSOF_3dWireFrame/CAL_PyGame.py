@@ -17,9 +17,12 @@ class Cal():
         self.joystick = Cal_joystick()
 
     def isEventQuit(self) -> bool:
-        for event in pygame.event.get():
+        self.events = pygame.event.get()
+        for event in self.events:
             if event.type == pygame.QUIT:
               return True
+            if event.type == pygame.MOUSEWHEEL:
+              self.mouse._wheelEvent(event.x, event.y)
         return False
 
 class Cal_keys():
@@ -34,9 +37,25 @@ class Cal_keys():
         return pygame.key.get_pressed()
 
 class Cal_mouse():
+    def __init__(self, wheelFactor=10):
+        self.wheelFactor = wheelFactor
+        self.wheelX = 0
+        self.wheelY = 0
+        
     def getPosXY(self) -> tuple:
         return pygame.mouse.get_pos()
 
+    def getButtonsLMR(self) -> list:
+        return pygame.mouse.get_pressed()
+
+    def getWheelXY(self) -> tuple:
+        return (self.wheelX, self.wheelY)
+
+    def _wheelEvent(self, sizeX, sizeY):
+        # event.y > 0 means scrolling up; event.y < 0 means scrolling down
+        self.wheelX += sizeX * self.wheelFactor 
+        self.wheelY += sizeY * self.wheelFactor 
+    
 class Cal_joystick():
     def __init__(self):
         joys = self.initJoystick()
@@ -105,11 +124,14 @@ if __name__ == "__main__":
     run = True
     mPosZ = 0
     while run:
-
         mPosX, mPosY = cal.mouse.getPosXY()
+        mWhlX, mWhlY = cal.mouse.getWheelXY()
+        mBtnL, mBtnM, mBtnR = cal.mouse.getButtonsLMR()
         keys = cal.keys.getPressed()
-        mPosZ += (keys[cal.keys.K_z] -keys[cal.keys.K_x])*2
+        mPosZ += keys[cal.keys.K_z] -keys[cal.keys.K_x]
         print("mPosX=%d, mPosY=%d, mPosZ=%d"%(mPosX, mPosY, mPosZ))
+        print("mBtnL=%d, mBtnM=%d, mBtnR=%d"%(mBtnL, mBtnM, mBtnR))
+        print("mWhlX=%d, mWhlY=%d"%(mWhlX, mWhlY))
         if joyConnected == True:
             print("Axis:", cal.joystick.getAxis())
             print("HAT:", cal.joystick.getHatsXY())
