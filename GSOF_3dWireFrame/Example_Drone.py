@@ -12,7 +12,7 @@ try:
 except:
     raise ValueError("could not find pymeshlab. Run ```pip install pymeshlab```")
 
-import pygame, math
+import math
 from MathLib import MathLib
 from Lib3D.Object_WireFrame import Object_wireFrame
 from Lib3D.Assembly import Assembly
@@ -72,6 +72,7 @@ def sign(val):
 
 if __name__ == "__main__":
     gal = Gal(SCREEN_WIDTH, SCREEN_HEIGHT, Gal.WHITE, "3D Wire Frame Shapes")
+    cal = Cal()
     
     ground = Object_wireFrame(
        obj=Objects.net(25,25), color=(0,100,0))\
@@ -96,17 +97,16 @@ if __name__ == "__main__":
     mPosZ = 0
     run = True
     while run:
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-              run = False
+        if cal.isEventQuit():
+            run = False
         world.reset()
         gal.clearScreen()
 
-        keys = pygame.key.get_pressed()
+        keys = cal.getKeysPressed()
 
         if useMouse:
-            (mPosX, mPosY) = pygame.mouse.get_pos()
-            mPosZ += (keys[pygame.K_z] -keys[pygame.K_x])*2
+            (mPosX, mPosY) = cal.getMousePosXY()
+            mPosZ += (keys[cal.K_z] -keys[cal.K_x])*2
             x = mPosX/SCREEN_WIDTH -0.5
             y = mPosY/SCREEN_HEIGHT -0.5
             z = mPosZ/360
