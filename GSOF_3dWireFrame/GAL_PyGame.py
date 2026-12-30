@@ -6,24 +6,17 @@
 """
 
 import pygame
+from GAL_base import Gal_base
 
-class Gal():
-    WHITE     = (255,255,255)
-    BLACK     = (0,0,0)
-    RED       = (255,0,0)
-    GREEN     = (0,170,0)
-    BLUE      = (0,0,255)
-    DARK_BLUE = (220,220,255)
-    YELLOW    = (125,125,0)
-    GRAY      = (50,50,50)
+class Gal(Gal_base):
 
-    def __init__(self, resX, resY, color=WHITE, title="New",):
+    def __init__(self, resX, resY, color=Gal_base.WHITE, title="New"):
+        super().__init__(resX, resY, color)
         pygame.init()
-        self.background = color
         self.screen = pygame.display.set_mode( (resX, resY) )
         self.clock = pygame.time.Clock()
-        self.clearScreen()
         pygame.display.set_caption(title)
+        self.clearScreen()
 
     def getWidth(self):
         return self.screen.get_width()
@@ -32,8 +25,7 @@ class Gal():
         return self.screen.get_height()
                     
     def clearScreen(self, color=None) -> None:
-        color = self.background if color==None else color
-        self.screen.fill(color)
+        self.screen.fill( super().clearScreen(color) )
 
     def drawLine(self, color, p1, p2):
         pygame.draw.line(self.screen, color, p1, p2)
