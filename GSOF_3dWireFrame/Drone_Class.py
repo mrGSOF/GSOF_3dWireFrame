@@ -20,7 +20,7 @@ class View(Assembly):
     def __init__(self, folder='./'):
         self.time = 0.0
         axis  = Object(
-            filename="%s/objects/axis.json"%folder, color=Colors.GREEN)\
+            filename="%s/objects/Axis.json"%folder, color=Colors.GREEN)\
             .scale(50.0)\
             .translate(0, 0, 150)\
             .setOrigin()

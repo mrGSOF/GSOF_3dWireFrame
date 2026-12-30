@@ -21,21 +21,20 @@ from F16_Class import F16_View, Commands, State
 
 SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
+PI = math.pi
+
+### Graphic Abstraction Layer (GAL) for PyGame ###
+SCREEN_WIDTH = 800  #< Default resolution
+SCREEN_HEIGHT = 600
+
 WHITE = (255,255,255)
 BLUE = (220,220,255)
 BLACK = (0,0,0)
 RED = (255,0,0)
 GREEN = (0,255,0)
-PI = math.pi
 
-def drawWireFrame(screen, obj, color=None) -> None:
-    for line in obj.getLines():
-        x0, y0, z0 = line.p0
-        x1, y1, z1 = line.p1
-        lcolor = color
-        if lcolor == None:
-            lcolor = line.color
-        pygame.draw.line( screen, lcolor, (x0, y0), (x1, y1) ) #< Line from P0 to P1
+def drawLine(color, p1, p2):
+    pygame.draw.line(color, p1, p2)
 
 def clearScreen(screen, color=(255,255,255)) -> None:
   screen.fill(color)
@@ -46,6 +45,7 @@ def newScreen(title="New", resX=SCREEN_WIDTH, resY=SCREEN_HEIGHT, color=WHITE):
     clearScreen(screen, color)
     pygame.display.set_caption(title)
     return screen
+### Graphic Abstraction Layer (GAL) for PyGame ###
 
 if __name__ == "__main__":
     import copy
@@ -81,7 +81,7 @@ if __name__ == "__main__":
     pygame.init()
     clock = pygame.time.Clock()
     screen = newScreen("3D Wire Frame Shapes", SCREEN_WIDTH, SCREEN_HEIGHT, WHITE)
-    wireframe = DISP.WireFrame(screen, pygame.draw.line, f=0.5, scale=1000.0)
+    wireframe = DISP.WireFrame(screen, drawLine, f=0.5, scale=1000.0)
 
     fps = 30
     dt = 1/fps

@@ -64,13 +64,13 @@ class F16_View(Assembly):
     def __init__(self, folder='./'):
         self.time = 0.0
         axis  = Object(
-           filename="%s/objects/axis.json"%folder, color=GREEN)\
+           filename="%s/objects/Axis.json"%folder, color=GREEN)\
            .scale(50.0)\
            .translate(0, 0, 150)\
            .setOrigin()
 
         self.plane = Object(
-            filename="%s/objects/f16.stl"%folder, color=BLUE, name="F16")\
+            filename="%s/objects/F16.stl"%folder, color=BLUE, name="F16")\
             .setCenter(scale=1.0, method="arithCenter")
         
         self.plume = Object(

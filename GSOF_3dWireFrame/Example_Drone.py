@@ -18,31 +18,14 @@ from Lib3D.Object_WireFrame import Object_wireFrame
 from Lib3D.Assembly import Assembly
 from Lib3D import Objects
 from Lib3D import WireFrame_display as DISP
-from Lib3D.Utils import Colors
+#from Lib3D.Utils import Colors
 from Drone_Class import View
+from GAL_PyGame import Gal
+from CAL_PyGame import Cal
 
 SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
 PI = math.pi
-
-def drawWireFrame(screen, obj, color=None) -> None:
-    for line in obj.getLines():
-        x0, y0, z0 = line.p0
-        x1, y1, z1 = line.p1
-        lcolor = color
-        if lcolor == None:
-            lcolor = line.color
-        pygame.draw.line( screen, lcolor, (x0, y0), (x1, y1) ) #< Line from P0 to P1
-
-def clearScreen(screen, color=(255,255,255)) -> None:
-  screen.fill(color)
-    
-def newScreen(title="New", resX=SCREEN_WIDTH, resY=SCREEN_HEIGHT, color=Colors.WHITE):
-    screenSize = (resX, resY)
-    screen = pygame.display.set_mode( screenSize )
-    clearScreen(screen, color)
-    pygame.display.set_caption(title)
-    return screen
 
 def rotatePR(p, r, yaw):
     R = MathLib.DCM_V2(yaw)
@@ -87,9 +70,9 @@ def sign(val):
         return 1
     return -1
 
-
 if __name__ == "__main__":
-    pygame.init()
+    gal = Gal(SCREEN_WIDTH, SCREEN_HEIGHT, Gal.WHITE, "3D Wire Frame Shapes")
+    
     ground = Object_wireFrame(
        obj=Objects.net(25,25), color=(0,100,0))\
        .scale(0.2)\
@@ -103,9 +86,7 @@ if __name__ == "__main__":
 
     world = Assembly(objects=(ground, drone)).translate(0,0,-1000).setOrigin()
 
-    clock = pygame.time.Clock()
-    screen = newScreen("3D Wire Frame Shapes", SCREEN_WIDTH, SCREEN_HEIGHT, Colors.WHITE)
-    wireframe = DISP.WireFrame(screen, pygame.draw.line, f=1, scale=1000.0)
+    wireframe = DISP.WireFrame(gal, f=1, scale=1000.0)
 
     fps = 30
     maxRps = 2
@@ -119,7 +100,7 @@ if __name__ == "__main__":
             if event.type == pygame.QUIT:
               run = False
         world.reset()
-        clearScreen(screen)
+        gal.clearScreen()
 
         keys = pygame.key.get_pressed()
 
@@ -149,8 +130,6 @@ if __name__ == "__main__":
         wireframe.draw(world)
 
         t += dt
-        clock.tick(30)
+        gal.refreshDisplay(fps=fps)
 
-        pygame.display.flip()
-
-    pygame.quit()
+    gal.quit()

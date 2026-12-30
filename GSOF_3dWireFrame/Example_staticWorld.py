@@ -34,7 +34,7 @@ if __name__ == "__main__":
     ### 1. Build the ground
     net    = Object(obj=Objects.net(25,20), color=(0,100,0), name="NET")\
              .setCenter(pos=(0,0,0), rotate=(PI/2, 0, 0), scale=0.2 )
-    axis1 = Object(filename="./objects/axis.json", color=(10,10,10), name="WorldAxis" )\
+    axis1 = Object(filename="./objects/Axis.json", color=(10,10,10), name="WorldAxis" )\
        .scale(100.0)\
        .setOrigin()
     ground = Assembly(objects=(net, axis1), name="Ground").translate(-200, 0, 0).setOrigin()    
@@ -47,7 +47,7 @@ if __name__ == "__main__":
 
     ### 3. Build the plane
     axis2  = Object(
-       filename="./objects/axis.json", color=(10,10,10 ))\
+       filename="./objects/Axis.json", color=(10,10,10 ))\
        .scale(100.0)\
        .setOrigin()
     f16  = Object(filename="./objects/F16.stl", color=(0,0,255), name="F16")\
