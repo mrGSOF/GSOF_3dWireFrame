@@ -12,27 +12,46 @@ os.environ["SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS"] = "1"
 class Cal():
     def __init__(self):
         pygame.init()
-        self.joysticks = []
-        self.joyId = None
-        self.joystickInit()
-        for found in self.getJoysticks():
-            print(found)
-        
+        self.keys = Cal_keys()
+        self.mouse = Cal_mouse()
+        self.joystick = Cal_joystick()
+
+    def isEventQuit(self) -> bool:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+              return True
+        return False
+
+class Cal_keys():
+    def __init__(self):
         for member in dir(pygame):
             if "K_" in member:
                 val = getattr(pygame, member)
                 #print("%s = %d"%(member, val))
                 setattr(self, member, val)
 
-    def joystickInit(self) -> list:
+    def getPressed(self) -> tuple:
+        return pygame.key.get_pressed()
+
+class Cal_mouse():
+    def getPosXY(self) -> tuple:
+        return pygame.mouse.get_pos()
+
+class Cal_joystick():
+    def __init__(self):
+        joys = self.initJoystick()
+        for joy in joys:
+            print(joy)
+        
+    def initJoystick(self) -> list:
         pygame.joystick.init()
         self.joysticks = [pygame.joystick.Joystick(x) for x in range(pygame.joystick.get_count())]
         return self.getJoysticks()
 
-    def selectJoystick(self, joyId=0) -> list:
+    def select(self, joyId=0) -> list:
         self.joyId = joyId
 
-    def getJoystickDesc(self, joyId=None, joy=None) -> list:
+    def getDesc(self, joyId=None, joy=None) -> list:
         if (joyId == None) and (joy == None) and (self.joyId != None):
             joy = self.joysticks[self.joyId]
         elif (joyId != None):
@@ -44,7 +63,7 @@ class Cal():
     def getJoysticks(self) -> list:
         joys = []
         for i,joy in enumerate(self.joysticks):
-            joys.append("%d. %s"%(i, self.getJoystickDesc(joy=joy)))
+            joys.append("%d. %s"%(i, self.getDesc(joy=joy)))
         return joys
 
     def _getVals(self, get_attr, n_attr) -> list:
@@ -58,26 +77,14 @@ class Cal():
             vals[i] = get(i)
         return vals
         
-    def getJoyAxis(self) -> list:
+    def getAxis(self) -> list:
         return self._getVals("get_axis", "get_numaxes")
 
-    def getJoyButtons(self) -> list:
+    def getButtons(self) -> list:
         return self._getVals("get_button", "get_numbuttons")
 
-    def getJoyHatsXY(self) -> list:
+    def getHatsXY(self) -> list:
         return self._getVals("get_hat", "get_numhats")
-        
-    def getMousePosXY(self) -> tuple:
-        return pygame.mouse.get_pos()
-
-    def getKeysPressed(self) -> tuple:
-        return pygame.key.get_pressed()
-
-    def isEventQuit(self) -> bool:
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-              return True
-        return False
 
 if __name__ == "__main__":
     def initPyGame():
@@ -92,21 +99,21 @@ if __name__ == "__main__":
     cal = Cal()
 
     joyConnected = False
-    if len(cal.joysticks) > 0:
+    if len(cal.joystick.joysticks) > 0:
         joyConnected = True
-        cal.selectJoystick(0)
+        cal.joystick.select(0)
     run = True
     mPosZ = 0
     while run:
 
-        mPosX, mPosY = cal.getMousePosXY()
-        keys = pygame.key.get_pressed()
-        mPosZ += (keys[cal.K_z] -keys[cal.K_x])*2
+        mPosX, mPosY = cal.mouse.getPosXY()
+        keys = cal.keys.getPressed()
+        mPosZ += (keys[cal.keys.K_z] -keys[cal.keys.K_x])*2
         print("mPosX=%d, mPosY=%d, mPosZ=%d"%(mPosX, mPosY, mPosZ))
         if joyConnected == True:
-            print("Axis:", cal.getJoyAxis())
-            print("HAT:", cal.getJoyHatsXY())
-            print("Buttons:", cal.getJoyButtons())
+            print("Axis:", cal.joystick.getAxis())
+            print("HAT:", cal.joystick.getHatsXY())
+            print("Buttons:", cal.joystick.getButtons())
 
         if cal.isEventQuit():
             print("QUIT event detected!")
