@@ -1,27 +1,17 @@
-import pygame, math
+import math
 from Lib3D.Object_WireFrame import Object_wireFrame as Object
 from Lib3D.Assembly import Assembly
 from Lib3D import WireFrame_display as DISP
+from GAL_PyGame import Gal
+from CAL_PyGame import Cal
 
-SCREEN_WIDTH = 800
-SCREEN_HEIGHT = 600
-WHITE  = (255,255,255)
-YELLOW = (240,240,150)
-BLACK  = (0,0,0)
-PI = math.pi
-        
-def clearScreen(screen, color=(255,255,255)) -> None:
-  screen.fill(color)
-    
-def newScreen(title="New", resX=SCREEN_WIDTH, resY=SCREEN_HEIGHT, color=WHITE):
-    screenSize = (resX, resY)
-    screen = pygame.display.set_mode( screenSize )
-    clearScreen(screen, color)
-    pygame.display.set_caption(title)
-    return screen
-    
 if __name__ == "__main__":
-    import json
+    SCREEN_WIDTH = 800
+    SCREEN_HEIGHT = 600
+    PI = math.pi
+    gal = Gal(SCREEN_WIDTH, SCREEN_HEIGHT, Gal.WHITE, "3D Wire Frame Shapes")
+    cal = Cal()
+
     d = 30
     solidHouse = Object(filename="./objects/house.json", color=(0,180,180), name="House").scale(10.0).setOrigin()
     window = Object(filename="./objects/frame.json", color=(200,0,0), name="Window").setCenter(scale=0.8)
@@ -43,10 +33,7 @@ if __name__ == "__main__":
         solidHouse.translate(0,0,0).setOrigin(),
         flexHouse.translate(0,0,d).setOrigin(),
         ))
-    pygame.init()
-    clock = pygame.time.Clock()
-    screen = newScreen("3D Wire Frame Shapes", SCREEN_WIDTH, SCREEN_HEIGHT, WHITE)
-    wireframe = DISP.WireFrame(screen, pygame.draw.line, scale=50*80, minViewDistance=10)
+    wireframe = DISP.WireFrame(gal, scale=50*80, minViewDistance=10)
     fps = 30
     dt = 1/fps
     t = 0.0
@@ -58,11 +45,6 @@ if __name__ == "__main__":
 
     run = True
     while run:
-        ### Get inputs
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-              run = False
-
         ### Calculate next step state
         camAngX_r += 0.5*dt
         camAngY_r += 1*dt
@@ -80,20 +62,22 @@ if __name__ == "__main__":
         world.translate(x=0,y=0,z=-600)
 
         ### Draw 3D world
-        clearScreen(screen, YELLOW)
+        gal.clearScreen(Gal.YELLOW)
         wireframe.draw(world)
         
         ### Wait for next step time
+        ### Get inputs
+        if cal.isEventQuit():
+            run = False
         if useMouse:
-            (mPosX, mPosY) = pygame.mouse.get_pos()
+            (mPosX, mPosY) = cal.mouse.getPosXY()
             camAngY_r = 0.01*(mPosX -SCREEN_WIDTH/2)
             camAngX_r = 0.01*(mPosY -SCREEN_HEIGHT/2)
         else:
             camAngX_r += 0.5*dt
             camAngY_r += 1*dt
-        clock.tick(30)
         
         ### Display output
-        pygame.display.flip()
+        gal.refreshDisplay(fps)
         
-    pygame.quit()
+    gal.quit()

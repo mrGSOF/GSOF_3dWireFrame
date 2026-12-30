@@ -1,36 +1,20 @@
-import pygame, math
+import math
 from Lib3D.Object_WireFrame import Object_wireFrame as Object
 from Lib3D.Object_base import Object_base
 from Lib3D.Assembly import Assembly
 from Lib3D import WireFrame_display as DISP
 from Lib3D import Objects
+from GAL_PyGame import Gal
+from CAL_PyGame import Cal
 
 SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
-WHITE = (255,255,255)
-BLACK = (0,0,0)
 PI = math.pi
 
-def drawWireFrame(screen, obj, color=None) -> None:
-    for line in obj.getLines():
-        x0, y0, z0 = line.p0
-        x1, y1, z1 = line.p1
-        lcolor = color
-        if lcolor == None:
-            lcolor = line.color
-        pygame.draw.line( screen, lcolor, (x0, y0), (x1, y1) ) #< Line from P0 to P1
-
-def clearScreen(screen, color=(255,255,255)) -> None:
-  screen.fill(color)
-    
-def newScreen(title="New", resX=SCREEN_WIDTH, resY=SCREEN_HEIGHT, color=WHITE):
-    screenSize = (resX, resY)
-    screen = pygame.display.set_mode( screenSize )
-    clearScreen(screen, color)
-    pygame.display.set_caption(title)
-    return screen
-    
 if __name__ == "__main__":
+    gal = Gal(SCREEN_WIDTH, SCREEN_HEIGHT, Gal.WHITE, "3D Wire Frame Shapes")
+    cal = Cal()
+
     ### 1. Build the ground
     net    = Object(obj=Objects.net(25,20), color=(0,100,0), name="NET")\
              .setCenter(pos=(0,0,0), rotate=(PI/2, 0, 0), scale=0.2 )
@@ -64,10 +48,7 @@ if __name__ == "__main__":
         sun,
         ), name="World")
 
-    pygame.init()
-    clock = pygame.time.Clock()
-    screen = newScreen("3D Wire Frame Shapes", SCREEN_WIDTH, SCREEN_HEIGHT, WHITE)
-    wireframe = DISP.WireFrame(screen, pygame.draw.line, f=1, scale=500.0)
+    wireframe = DISP.WireFrame(gal, f=1, scale=500.0)
 
     fps = 30
     dt = 1/fps
@@ -79,10 +60,6 @@ if __name__ == "__main__":
     
     run = True
     while run:
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-              run = False
-
         world.reset()
         #world.rotate(x=1.8,y=3.14,z=0.3)
         world.rotate(x=camAngX_r,y=camAngY_r,z=0)
@@ -91,12 +68,14 @@ if __name__ == "__main__":
         world.translate(x=0,y=0,z=-1000)
 
         ### Draw 3D world
-        clearScreen(screen, WHITE)
+        gal.clearScreen(Gal.WHITE)
         wireframe.draw(world)
         
         ### Wait for next step time
+        if cal.isEventQuit():
+            run = False
         if useMouse:
-            (mPosX, mPosY) = pygame.mouse.get_pos()
+            (mPosX, mPosY) = cal.mouse.getPosXY()
             camAngY_r = 0.01*(mPosX -SCREEN_WIDTH/2)
             camAngX_r = 0.01*(mPosY -SCREEN_HEIGHT/2)
         else:
@@ -104,9 +83,7 @@ if __name__ == "__main__":
             camAngY_r += 1*dt
         f16Ang_r += 4*dt
         t += dt
-        clock.tick(30)
-        
         ### Display output
-        pygame.display.flip()
+        gal.refreshDisplay(fps)
 
-    pygame.quit()
+    gal.quit()

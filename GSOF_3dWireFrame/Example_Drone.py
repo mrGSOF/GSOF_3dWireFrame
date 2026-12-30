@@ -18,7 +18,6 @@ from Lib3D.Object_WireFrame import Object_wireFrame
 from Lib3D.Assembly import Assembly
 from Lib3D import Objects
 from Lib3D import WireFrame_display as DISP
-#from Lib3D.Utils import Colors
 from Drone_Class import View
 from GAL_PyGame import Gal
 from CAL_PyGame import Cal
@@ -102,11 +101,11 @@ if __name__ == "__main__":
         world.reset()
         gal.clearScreen()
 
-        keys = cal.getKeysPressed()
+        keys = cal.keys.getPressed()
 
         if useMouse:
-            (mPosX, mPosY) = cal.getMousePosXY()
-            mPosZ += (keys[cal.K_z] -keys[cal.K_x])*2
+            (mPosX, mPosY) = cal.mouse.getPosXY()
+            mPosZ += (keys[cal.keys.K_z] -keys[cal.keys.K_x])*2
             x = mPosX/SCREEN_WIDTH -0.5
             y = mPosY/SCREEN_HEIGHT -0.5
             z = mPosZ/360
