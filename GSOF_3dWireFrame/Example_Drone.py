@@ -96,13 +96,11 @@ if __name__ == "__main__":
     mPosZ = 0
     run = True
     while run:
+        ### Get inputs
         if cal.isEventQuit():
             run = False
-        world.reset()
-        gal.clearScreen()
 
         keys = cal.keys.getPressed()
-
         if useMouse:
             (mPosX, mPosY) = cal.mouse.getPosXY()
             mPosZ += (keys[cal.keys.K_z] -keys[cal.keys.K_x])*2
@@ -117,7 +115,7 @@ if __name__ == "__main__":
         camAngY_r = z*PI
         camAngZ_r = x*PI
         
-        #print(computePropellers(maxRps, camAngX_r, camAngY_r, camAngZ_r))
+        ### Calculate next state
         A, B, C, D = computePropellers(maxRps/2, camAngX_r, camAngY_r, camAngZ_r)
         A+=maxRps/2*sign(A)
         B+=maxRps/2*sign(B)
@@ -126,9 +124,13 @@ if __name__ == "__main__":
         drone.setPropellors(A, B, C, D)
         drone.rotate(-camAngX_r,-camAngY_r,-camAngZ_r, centerAt=(100, 100, -100))
         drone.tick(dt)
+        t += dt
+
+        ### Render new world
         wireframe.draw(world)
 
-        t += dt
-        gal.refreshDisplay(fps=fps)
+        ### Send to display and reset
+        world.reset()
+        gal.refreshDisplay(fps=fps, cls=True)
 
     gal.quit()

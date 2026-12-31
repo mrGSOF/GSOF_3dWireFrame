@@ -58,20 +58,10 @@ if __name__ == "__main__":
     f16Ang_r  = 0.0
     useMouse = True
     
+    ### 5. Super-Loop
     run = True
     while run:
-        world.reset()
-        #world.rotate(x=1.8,y=3.14,z=0.3)
-        world.rotate(x=camAngX_r,y=camAngY_r,z=0)
-        #world.rotate(x=camAngX_r,y=camAngY_r,z=0)
-        f16.rotate(0, f16Ang_r, 0)
-        world.translate(x=0,y=0,z=-1000)
-
-        ### Draw 3D world
-        gal.clearScreen(Gal.WHITE)
-        wireframe.draw(world)
-        
-        ### Wait for next step time
+        ### Get inputs and calculate next state
         if cal.isEventQuit():
             run = False
         if useMouse:
@@ -83,7 +73,19 @@ if __name__ == "__main__":
             camAngY_r += 1*dt
         f16Ang_r += 4*dt
         t += dt
-        ### Display output
-        gal.refreshDisplay(fps)
+
+        #world.rotate(x=1.8,y=3.14,z=0.3)
+        world.rotate(x=camAngX_r,y=camAngY_r,z=0)
+        #world.rotate(x=camAngX_r,y=camAngY_r,z=0)
+        f16.rotate(0, f16Ang_r, 0)
+        world.translate(x=0,y=0,z=-1000)
+        
+        ### Render 3D world
+        gal.clearScreen(Gal.WHITE)
+        wireframe.draw(world)
+
+        ### Send to display and wait for next step time
+        world.reset()
+        gal.refreshDisplay(fps, cls=True)
 
     gal.quit()

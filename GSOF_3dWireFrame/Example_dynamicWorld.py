@@ -43,8 +43,20 @@ if __name__ == "__main__":
     houseAng_r = 0.0
     useMouse = True
 
+    ### Super-Loop
     run = True
     while run:
+        ### Get inputs
+        if cal.isEventQuit():
+            run = False
+        if useMouse:
+            (mPosX, mPosY) = cal.mouse.getPosXY()
+            camAngY_r = 0.01*(mPosX -SCREEN_WIDTH/2)
+            camAngX_r = 0.01*(mPosY -SCREEN_HEIGHT/2)
+        else:
+            camAngX_r += 0.5*dt
+            camAngY_r += 1*dt
+
         ### Calculate next step state
         camAngX_r += 0.5*dt
         camAngY_r += 1*dt
@@ -65,19 +77,7 @@ if __name__ == "__main__":
         gal.clearScreen(Gal.YELLOW)
         wireframe.draw(world)
         
-        ### Wait for next step time
-        ### Get inputs
-        if cal.isEventQuit():
-            run = False
-        if useMouse:
-            (mPosX, mPosY) = cal.mouse.getPosXY()
-            camAngY_r = 0.01*(mPosX -SCREEN_WIDTH/2)
-            camAngX_r = 0.01*(mPosY -SCREEN_HEIGHT/2)
-        else:
-            camAngX_r += 0.5*dt
-            camAngY_r += 1*dt
-        
-        ### Display output
-        gal.refreshDisplay(fps)
+        ### Send to display and wait for next step time
+        gal.refreshDisplay(fps, cls=True)
         
     gal.quit()

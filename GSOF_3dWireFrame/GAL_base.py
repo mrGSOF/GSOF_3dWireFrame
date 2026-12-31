@@ -30,7 +30,9 @@ class Gal_base():
     def drawLine(self, color, p1, p2):
         return
 
-    def refreshDisplay(self, fps=0):
+    def refreshDisplay(self, fps=0, cls=True):
+        if cls == True:
+            self.clearScreen()
         if fps != 0:
             self.wait(fps)
         

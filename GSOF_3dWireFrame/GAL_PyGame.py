@@ -30,10 +30,9 @@ class Gal(Gal_base):
     def drawLine(self, color, p1, p2):
         pygame.draw.line(self.screen, color, p1, p2)
 
-    def refreshDisplay(self, fps=0):
+    def refreshDisplay(self, fps=0, cls=True):
         pygame.display.flip()
-        if fps != 0:
-            self.wait(fps)
+        super().refreshDisplay(fps, cls)
         
     def wait(self, fps):
         self.clock.tick(fps)
