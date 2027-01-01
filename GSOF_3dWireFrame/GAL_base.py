@@ -16,6 +16,7 @@ class Gal_base():
     GRAY      = (50,50,50)
 
     def __init__(self, resX, resY, color=WHITE):
+        self.screenSize = (resX, resY)
         self.background = color
 
     def getWidth(self):
