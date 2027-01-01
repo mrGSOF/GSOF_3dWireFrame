@@ -6,7 +6,8 @@
 """
 
 import pygame
-from GAL_base import Gal_base
+
+from GSOF_3dWireFrame.GAL_base import Gal_base
 
 class Gal(Gal_base):
 
