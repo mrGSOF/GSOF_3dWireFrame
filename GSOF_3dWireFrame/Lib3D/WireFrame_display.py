@@ -9,15 +9,14 @@ def calcLine(a, b, x) -> float:
     return a*x +b
 
 class WireFrame():
-    def __init__(self, screen, line, f=1, scale=1000.0, minViewDistance=1, maxViewDistance=10000):
-        self.screen = screen #< Object to draw on
-        self.line = line     #< function to draw a line
+    def __init__(self, gal, f=1, scale=1000.0, minViewDistance=1, maxViewDistance=10000):
+        self.gal = gal       #< Graphics Abstraction Layer
         self.f = f           #< Perspective factor
         self.scale = scale   #< Lens zoom
         print("ViewDistance between %1.2f to %1.2f"%(minViewDistance,maxViewDistance))
         self.minViewZ = abs(minViewDistance) #< 
         self.maxViewZ = abs(maxViewDistance) #< 
-        self.centerX, self.centerY = (int(screen.get_width()/2), int(screen.get_height()/2))
+        self.centerX, self.centerY = (int(gal.getWidth()/2), int(gal.getHeight()/2))
         
     def draw(self, obj, color=None) -> None:
         """  """
@@ -71,4 +70,4 @@ class WireFrame():
         """  """
         p0 = (self.centerX +p0[0], self.centerY -p0[1])
         p1 = (self.centerX +p1[0], self.centerY -p1[1])
-        self.line( self.screen, color, p0, p1 ) #< Line from P0 to P1
+        self.gal.drawLine( color, p0, p1 ) #< Line from P0 to P1

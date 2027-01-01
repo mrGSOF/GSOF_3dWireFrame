@@ -11,7 +11,7 @@ import copy
 try:
    from GSOF_3dWireFrame.Lib3D.Object_WireFrame import Object_wireFrame as Object
    from GSOF_3dWireFrame.Lib3D.Assembly import Assembly
-   from GSOF_3dWireFrame.Lib3D.Utils import Colors
+   from GAL_PyGame import Gal
 except:
    print("GSOF_Wireframe3D module isn't installed")
 
@@ -20,16 +20,16 @@ class View(Assembly):
     def __init__(self, folder='./'):
         self.time = 0.0
         axis  = Object(
-            filename="%s/objects/Axis.json"%folder, color=Colors.GREEN)\
+            filename="%s/objects/Axis.json"%folder, color=Gal.GREEN)\
             .scale(50.0)\
             .translate(0, 0, 150)\
             .setOrigin()
 
         self.drone = Object(
-            filename="%s/objects/Drone/Body.stl"%folder, color=Colors.BLUE)\
+            filename="%s/objects/Drone/Body.stl"%folder, color=Gal.BLUE)\
             .setCenter(scale=1.0, method="arithCenter")
 
-        propellorObj = Object(filename="%s/objects/Drone/Blade.stl"%folder, color=Colors.RED)\
+        propellorObj = Object(filename="%s/objects/Drone/Blade.stl"%folder, color=Gal.RED)\
             .translate(0,20,0)\
             .setCenter(scale=1.0, method="arithCenter")\
             .setOrigin()
@@ -39,10 +39,10 @@ class View(Assembly):
         self.propellorC = copy.deepcopy(propellorObj)
         self.propellorD = copy.deepcopy(propellorObj)
 
-        self.propellorA.color = Colors.RED
-        self.propellorB.color = Colors.BLACK
-        self.propellorC.color = Colors.GRAY
-        self.propellorD.color = Colors.YELLOW
+        self.propellorA.color = Gal.RED
+        self.propellorB.color = Gal.BLACK
+        self.propellorC.color = Gal.GRAY
+        self.propellorD.color = Gal.YELLOW
 
         super().__init__(objects=(axis, self.drone,
                                   Assembly(objects=(self.propellorA,)).translate(-95,0,-90).setOrigin(),
